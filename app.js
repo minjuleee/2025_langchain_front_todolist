@@ -18,16 +18,32 @@ $(document).ready(function () {
   $("#importanceValue").html($("#importanceRange").val());
 
   // 우선순위 값 변경 시 숫자 반영
-  $('#priorityRange').change(function() {
+  $('#priorityRange').change(function () {
     $('#priorityValue').html($('#priorityRange').val());
   });
   
   // 중요도 값 변경 시 숫자 반영
-  $('#importanceRange').change(function() {
+  $('#importanceRange').change(function () {
     $('#importanceValue').html($('#importanceRange').val());
   });
 
+  // 할 일 추가 버튼 클릭
+  $('#addTodoBtn').click(function (){
+    addTodo();
+  })
+
+  // 엔터키 입력으로 할일 추가
+  $('#todoText').keydown(function (e){
+    if (e.keyCode == 13){
+      addTodo();
+    }
+  })
+
 });
+
+function addTodo(){
+  
+}
 
 function loadTodos() {
 
@@ -36,3 +52,4 @@ function loadTodos() {
 function renderTodos() {
 
 }
+
