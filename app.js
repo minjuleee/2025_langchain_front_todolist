@@ -137,7 +137,13 @@ function saveTodos() {
 }
 
 function loadTodos() {
-
+  // localStorage에 저장했던 할일 목록(json문자열)을 로딩해와 객체배열로 변환해야 함.
+  const savedTodos = localStorage.getItem(STORAGE_KEY);   // 문자열을
+  
+  if(saveTodos) {
+    todoList = JSON.parse(savedTodos);  // 객체배열로 변환
+    sortTodos();
+  }
 }
 
 function renderTodos() {
@@ -198,6 +204,7 @@ function renderTodos() {
 
   });
 
+  // XSS 방지
   function escapeHtml(text) {
     return text
     .replace(/&/g, "&amp;")
